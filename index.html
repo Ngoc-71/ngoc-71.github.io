@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nọc</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        (function() {
+            var fa = document.createElement('link');
+            fa.rel = 'stylesheet';
+            fa.href = 'https://' + 'https://cloudflare.com';
+            document.head.appendChild(fa);
+
+            var gf = document.createElement('link');
+            gf.rel = 'stylesheet';
+            gf.href = 'https://' + 'https://googleapis.com';
+            document.head.appendChild(gf);
+        })();
+    </script>
+</head>
+<body>
+    <!-- Canvas vẽ cành hoa anh đào góc phải đung đưa + cánh hoa rơi chéo -->
+    <canvas id="sakura-canvas"></canvas>
+
+    <!-- Trình phát nhạc nền -->
+    <audio id="bg-music" preload="metadata"></audio>
+
+    <main class="container">
+        <!-- PHẦN ĐẦU TRANG: TRÁI (KHỐI NHẠC) - PHẢI (AVATAR + TÊN) -->
+        <section class="profile-hero">
+            <div class="avatar-music-row">
+                <!-- BÊN TRÁI: Thanh thời gian ở trên + Các nút điều khiển ở dưới -->
+                <div class="music-box">
+                    <div class="song-title">
+                        <i class="fa-solid fa-compact-disc" id="disc-icon"></i>
+                        <span id="song-name">Rồi Ta Sẽ Ngắm Pháo Hoa Cùng Nhau</span>
+                    </div>
+
+                    <div class="progress-wrapper">
+                        <span id="current-time">0:00</span>
+                        <input type="range" id="progress-bar" value="0" min="0" max="100" step="0.01">
+                        <span id="duration-time">4:39</span>
+                    </div>
+
+                    <!-- Cụm nút nằm ngay bên dưới thanh thời gian -->
+                    <div class="music-controls">
+                        <button id="prev-btn" class="music-btn" title="Tua ngược / Bài trước">
+                            <i class="fa-solid fa-backward-step"></i>
+                        </button>
+                        <button id="play-btn" class="music-btn play-pause" title="Phát / Dừng">
+                            <i class="fa-solid fa-play" id="play-icon"></i>
+                        </button>
+                        <button id="next-btn" class="music-btn" title="Skip / Bài tiếp">
+                            <i class="fa-solid fa-forward-step"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- BÊN PHẢI: Avatar vuông bo tròn + Tên bên dưới -->
+                <div class="avatar-column">
+                    <div class="avatar-wrapper">
+                        <img src="avatar.jpg" alt="Avatar" class="avatar-img" onerror="this.onerror=null; this.src='https://' + 'https://ui-avatars.com';">
+                    </div>
+                    <h1 class="profile-name">
+                        <i class="fa-regular fa-circle-user"></i> Nọc
+                    </h1>
+                </div>
+            </div>
+
+            <!-- Dòng giới thiệu bên dưới -->
+            <p class="profile-bio">Tôi là: <span class="bio-highlight">Người yêu mèo, game, tiền và những điều mới mẻ, độc đáo...</span></p>
+        </section>
+
+        <!-- Tiêu đề Sở thích -->
+        <header class="section-header">
+            <i class="fa-solid fa-heart header-icon"></i>
+            <h2>Sở thích & Đam mê</h2>
+        </header>
+
+        <!-- Lưới 8 thẻ sở thích -->
+        <section class="grid-container">
+            <div class="card">
+                <i class="fa-solid fa-tv card-icon"></i>
+                <h3>Anime</h3>
+                <p>Yêu thích các bộ anime trinh thám, siêu nhiên, đời thực</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-book-open card-icon"></i>
+                <h3>Manga</h3>
+                <p>Đọc các thể loại trinh thám, suy luận</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-gamepad card-icon"></i>
+                <h3>Gaming</h3>
+                <p>Chơi game chill, thư giãn, Fps, online</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-music card-icon"></i>
+                <h3>Favorite music</h3>
+                <p>Tùy tâm trạng như thế nào, chỉ có nhạc Tiếng anh và Việt</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-paw card-icon"></i>
+                <h3>Pets & Animals</h3>
+                <p>Thích và Yêu các loài động vật, thú cưng</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-heart-pulse card-icon"></i>
+                <h3>Relationship</h3>
+                <p>Thích nhiều bạn và tìm được động lực cho bản thân</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-mug-hot card-icon"></i>
+                <h3>Chill & Scenery</h3>
+                <p>Yêu thích không gian tĩnh lặng, phong cảnh hữu tình</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-user-group card-icon"></i>
+                <h3>Community</h3>
+                <p>Tham gia các cộng đồng và sống với nhiều tính cách</p>
+            </div>
+        </section>
+
+        <!-- Phần Liên hệ với tôi -->
+        <footer class="contact-section">
+            <div class="contact-header">
+                <i class="fa-regular fa-envelope"></i>
+                <h2>Tìm tôi</h2>
+            </div>
+            <p class="contact-subtitle">Tìm tôi trên thế giới mạng!</p>
+
+            <div class="social-links">
+                <a href="https://www.facebook.com/Atria71/" target="_blank" class="social-card">
+                    <i class="fa-brands fa-facebook"></i>
+                    <span>Facebook</span>
+                </a>
+
+                <button onclick="copyText('1211636916093591644', 'Đã sao chép ID Discord (Fifai)!')" class="social-card">
+                    <i class="fa-brands fa-discord"></i>
+                    <span>Discord</span>
+                </button>
+
+                <a href="https://www.tiktok.com/@leng._71" target="_blank" class="social-card">
+                    <i class="fa-brands fa-tiktok"></i>
+                    <span>TikTok</span>
+                </a>
+
+                <a href="https://github.com" target="_blank" class="social-card">
+                    <i class="fa-brands fa-github"></i>
+                    <span>GitHub</span>
+                </a>
+
+                <button onclick="copyText('ledinhngoc807@gmail.com', 'Đã sao chép Email!')" class="social-card">
+                    <i class="fa-solid fa-at"></i>
+                    <span>Email</span>
+                </button>
+            </div>
+        </footer>
+    </main>
+
+    <div id="toast" class="toast">Đã sao chép!</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
